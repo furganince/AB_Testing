@@ -51,16 +51,6 @@ A/B testi yaparak, pazarlama kampanyalarının performansını karşılaştırma
 - **Koşullar:** n×p ≥ 5 ve n×(1-p) ≥ 5
 - **Test İstatistiği:** Z = (p1 - p2) / √[p(1-p)(1/n1 + 1/n2)]
 
-#### Chi-Square Test (χ²)
-- **Amaç:** Kategorik değişkenler arasında bağımlılık olup olmadığını test eder
-- **Kullanım:** Grup ve Dönüşüm durumu gibi kategorik veriler için
-- **Hipotez:**
-  - H0: İki değişken bağımsızdır
-  - H1: İki değişken bağımlıdır
-- **Formül:** χ² = Σ[(O - E)² / E]
-  - O: Gözlenen değer
-  - E: Beklenen değer
-
 #### T-Test (Independent Samples)
 - **Amaç:** İki bağımsız grup arasındaki ortalama farkını test eder
 - **Kullanım:** Sürekli değişkenler (harcama, süre, vb.) için
@@ -74,12 +64,6 @@ A/B testi yaparak, pazarlama kampanyalarının performansını karşılaştırma
 - **Kullanım:** Veriler normal dağılmadığında veya örneklem küçük olduğunda
 - **Avantaj:** Dağılıma bağlı olmayan test (Non-parametric)
 
-#### Güven Aralığı (Confidence Interval)
-- **Amaç:** Parametre tahminin belirlediği aralığı belirler
-- **Seviye:** %95 güven seviyesi (α = 0.05)
-- **Formül:** Estimate ± (Critical Value × Standard Error)
-- **Yorum:** %95 olasılıkla gerçek parametre bu aralık içinde yer alır
-
 ### 3.1 Varsayım Testleri (Assumption Tests)
 
 #### Normallik Testi (Normality Test)
@@ -92,16 +76,6 @@ A/B testi yaparak, pazarlama kampanyalarının performansını karşılaştırma
 - **Örneklem Boyutu:** n ≤ 5000 için uygun
 - **p > 0.05:** Normal dağılım varsayımı sağlanır
 
-##### Anderson-Darling Test
-- **Amaç:** Kuyruklar için daha hassas normallik testi
-- **Avantaj:** Dağılım kuyrukları için daha duyarlı
-- **Kullanım:** Finansal veriler ve aykırı değerleri içeren veriler için
-
-##### Kolmogorov-Smirnov Test
-- **Amaç:** Gözlenen dağılım ile teorik dağılım arasındaki maksimum farkı ölçer
-- **Formül:** D = max|Fn(x) - F(x)|
-- **Avantaj:** Büyük örneklemler için uygun (n > 5000)
-
 #### Varyans Homojenliği Testi (Homogeneity of Variance)
 
 ##### Levene's Test
@@ -111,17 +85,6 @@ A/B testi yaparak, pazarlama kampanyalarının performansını karşılaştırma
   - H1: σ1² ≠ σ2² (Varyanslar farklıdır)
 - **Avantaj:** Normal dağılıma bağlı değildir
 - **p > 0.05:** Varyans homojenliği varsayımı sağlanır
-
-##### Bartlett's Test
-- **Amaç:** Varyans homojenliğini test eder (parametrik)
-- **Kullanım:** Veriler normal dağılıysa
-- **Dikkat:** Normal dağılmayan verilerde güvenilir değildir
-- **Formül:** χ² = (N - k) × ln(Sp²) - Σ[(ni - 1) × ln(Si²)]
-
-##### Fligner-Killeen Test
-- **Amaç:** Levene's Test'in alternatifi
-- **Avantaj:** Aykırı değerlere daha dirençli
-- **Kullanım:** Ağır kuyruklu dağılımlar için
 
 ### 3.2 Homojenlik Testleri (Homogeneity Tests)
 
@@ -141,16 +104,6 @@ A/B testi yaparak, pazarlama kampanyalarının performansını karşılaştırma
 - **Avantaj:** Sıralı (ordinal) veriler için uygun
 - **Formül:** H = (12 / [n(n+1)]) × Σ[Ri²/ni] - 3(n+1)
 
-#### Homogeneity of Proportions Test
-- **Amaç:** İkiden fazla grup arasında oran homojenliğini test eder
-- **Kullanım:** Kategorik veriler için
-- **Test Türü:** Chi-Square Goodness of Fit
-
-#### Brown-Forsythe Test
-- **Amaç:** Varyans homojenliğini test eder (medyan tabanlı)
-- **Avantaj:** Aykırı değerlere karşı robust
-- **Kullanım:** Levene's Test'in alternatifi olarak
-
 ### 4. Sonuç Yorumlanması
 
 - **p-değeri < 0.05:** Gruplar arasında istatistiksel olarak anlamlı bir fark vardır (H0 reddedilir)
@@ -160,6 +113,26 @@ A/B testi yaparak, pazarlama kampanyalarının performansını karşılaştırma
   - Küçük: 0.2, Orta: 0.5, Büyük: 0.8
 - **Güven Aralığı:** Sonucun güvenilirliğini ve aralığını belirler
 - **Statistical Power:** %80 ve üzeri olmalı (β ≤ 0.2)
+
+## Proje Adımları
+
+1. **Veri Yükleme:** Excel dosyasından A/B test verilerini pandas ile yükleme
+2. **Veri Explorasyonu:** Veri yapısı, özet istatistikler ve dağılım analizi
+3. **Varsayım Testleri:** Normallik ve varyans homojenliği testleri
+4. **Uygun Test Seçimi:** Varsayımlar kontrol edilip uygun istatistiksel test belirtme
+5. **Hipotez Testi:** Two-Sample Proportion Z-Test veya diğer testler uygulanması
+6. **Sonuç Yorumlanması:** p-değeri, etki boyutu ve güven aralıkları analiz etme
+7. **Raporlama:** Sonuçları görselleştirme ve sunma
+
+## Kullanılan Teknolojiler
+
+- **Python 3.x:** Programlama dili
+- **Pandas:** Veri manipülasyonu ve analizi
+- **NumPy:** Sayısal hesaplamalar
+- **SciPy:** İstatistiksel testler (scipy.stats)
+- **Matplotlib & Seaborn:** Veri görselleştirme
+- **Statsmodels:** İstatistiksel modelleme
+- **Excel:** Veri kaynağı
 
 ## Sonuç
 
